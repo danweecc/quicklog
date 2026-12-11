@@ -1,0 +1,9 @@
+/target
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.adi
+.venv/
+/QuickLog.exe
+captures/
+/dist

@@ -1,0 +1,36 @@
+[package]
+name = "quicklog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ab_glyph = "0.2.32"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "bmp", "gif", "webp"] }
+anyhow = "1.0.105"
+chrono = { version = "0.4.45", features = ["serde"] }
+crossbeam-channel = "0.5.17"
+cwdecode = { version = "0.1.0", path = "../crates/cwdecode" }
+dirs = "7.0.0"
+eframe = { version = "0.37.0", features = ["persistence"] }
+egui = "0.37.0"
+egui_extras = "0.37.0"
+env_logger = "0.11.12"
+l4o-import = { version = "0.1.0", path = "../crates/l4o-import" }
+log = "0.4.35"
+logcore = { version = "0.1.0", path = "../crates/logcore" }
+lookup = { version = "0.1.0", path = "../crates/lookup" }
+png = "0.18.1"
+radio = { version = "0.1.0", path = "../crates/radio" }
+sstv = { version = "0.1.0", path = "../crates/sstv" }
+rfd = "0.18.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+ureq = "3.5.2"
+wsjtx = { version = "0.1.0", path = "../crates/wsjtx" }
+
+[dev-dependencies]
+mysql = { version = "28.0.4", default-features = false, features = ["minimal-rust"] }
+
+[target."cfg(windows)".build-dependencies]
+embed-resource = "3.0.12"

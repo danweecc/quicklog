@@ -1,0 +1,10 @@
+[package]
+name = "radio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+crossbeam-channel = "0.5.17"
+log = "0.4.35"
+tungstenite = "0.30.0"

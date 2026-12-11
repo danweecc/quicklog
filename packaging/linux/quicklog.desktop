@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=QuickLog
+GenericName=Ham radio logbook
+Comment=Fast single-window amateur radio logbook with TCI, CW keyer and decoder, SSTV and WeFax
+Exec=quicklog
+Icon=quicklog
+Terminal=false
+Categories=HamRadio;Network;Utility;
+Keywords=ham;radio;logbook;log;TCI;CW;SSTV;WeFax;
+StartupWMClass=quicklog

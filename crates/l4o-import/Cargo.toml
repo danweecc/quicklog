@@ -1,0 +1,16 @@
+[package]
+name = "l4o-import"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow = "1.0.105"
+chrono = { version = "0.4.45", features = ["serde"] }
+dirs = "7.0.0"
+logcore = { version = "0.1.0", path = "../logcore" }
+mysql = { version = "28.0.4", default-features = false, features = ["minimal-rust"] }
+serde_json = "1.0.154"
+
+[dev-dependencies]
+mysql = { version = "28.0.4", default-features = false, features = ["minimal-rust"] }

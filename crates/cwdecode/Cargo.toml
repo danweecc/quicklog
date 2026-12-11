@@ -1,0 +1,12 @@
+[package]
+name = "cwdecode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rustfft = "6.4.1"
+
+[features]
+# Read tuning overrides from the environment (bench only).
+tune = []
