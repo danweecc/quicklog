@@ -30,7 +30,7 @@ fn run(x: &[C32], mode: Mode, lex: &Option<Arc<Lexicon>>, hand: bool) -> String 
 }
 
 fn par<T: Send, R: Send>(items: Vec<T>, f: impl Fn(T) -> R + Sync) -> Vec<R> {
-    let n = std::thread::available_parallelism().map_or(4, |n| n.get());
+    let n = std::env::var("THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or_else(|| std::thread::available_parallelism().map_or(4, |n| n.get()));
     let items: Vec<(usize, T)> = items.into_iter().enumerate().collect();
     let mut buckets: Vec<Vec<(usize, T)>> = (0..n).map(|_| Vec::new()).collect();
     for (k, it) in items {
@@ -89,7 +89,11 @@ fn main() {
     let carriers: Vec<Vec<C32>> = [-17186, -729, 2821, 7942].iter().map(|o| load(&w.join(format!("cap5/c5.iq.{o}.c32")))).collect();
     let hs = load(&w.join("cap8/c8.iq.-2997.c32"));
     let want = "hs8lhv de hs0edp ge ge ur rst 599 5nn op op chalong chalong";
-    for mode in [Mode::Classic, Mode::Neural, Mode::Fused] {
+    let modes: Vec<Mode> = match std::env::var("MODES").as_deref() {
+        Ok("fused") => vec![Mode::Fused],
+        _ => vec![Mode::Classic, Mode::Neural, Mode::Fused],
+    };
+    for mode in modes {
         let t0 = std::time::Instant::now();
         let outs = par(real.iter().collect(), |(x, _)| run(x, mode, &lex, hand));
         let cpu = t0.elapsed().as_secs_f64();

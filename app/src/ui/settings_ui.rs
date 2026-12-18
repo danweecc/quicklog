@@ -482,7 +482,21 @@ fn appearance(ui: &mut egui::Ui, s: &mut crate::settings::Settings) {
         });
         ui.end_row();
         ui.label("Size");
-        ui.add(egui::Slider::new(&mut a.zoom, 0.6..=2.5).step_by(0.05).custom_formatter(|v, _| format!("{:.0}%", v * 100.0)));
+        // Drag a pending copy and commit it only on release: rescaling mid-drag
+        // moves the slider out from under the mouse.
+        let zid = ui.scope_id().with("zoom_pending");
+        let mut z = ui.data(|d| d.get_temp::<f32>(zid)).unwrap_or(a.zoom);
+        let r = ui.add(egui::Slider::new(&mut z, 0.6..=2.5).step_by(0.05).custom_formatter(|v, _| format!("{:.0}%", v * 100.0)));
+        if r.is_pointer_button_down_on() || r.dragged() {
+            // Still held: show the new value but don't rescale the UI yet.
+            ui.data_mut(|d| d.insert_temp(zid, z));
+        } else {
+            if (z - a.zoom).abs() > f32::EPSILON {
+                a.zoom = z;
+            }
+            ui.data_mut(|d| d.remove::<f32>(zid));
+        }
+        r.on_hover_text("Applies when you let go of the mouse button");
         ui.end_row();
         ui.label("Font");
         ui.horizontal(|ui| {

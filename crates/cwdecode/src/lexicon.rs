@@ -14,6 +14,8 @@ pub const QSO_WORDS: &[&str] = &[
     "hi", "hpe", "hr", "hw", "hw?", "in", "is", "k", "kn", "lotw", "my", "name", "nr", "ok", "om", "on", "op", "pse", "pwr", "qrm", "qrn", "qrp", "qrq",
     "qrs", "qrz", "qsb", "qsl", "qso", "qth", "r", "rig", "rr", "rrr", "rst", "sk", "sri", "temp", "test", "the", "tks", "tnx", "to", "tu", "up",
     "ur", "vert", "via", "vy", "w", "watts", "wx", "yagi", "yl",
+    // Weather, sent in most QSOs.
+    "clear", "cloudy", "cold", "fog", "hot", "rain", "rainy", "snow", "sunny", "warm", "wind", "windy",
 ];
 
 /// Letters beyond the first that earn the whole word bonus.

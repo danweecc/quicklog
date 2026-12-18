@@ -938,7 +938,7 @@ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
 
 [[package]]
 name = "cwdecode"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rustfft",
 ]
@@ -2252,7 +2252,7 @@ dependencies = [
 
 [[package]]
 name = "l4o-import"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -2354,7 +2354,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "logcore"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "rusqlite",
@@ -2364,7 +2364,7 @@ dependencies = [
 
 [[package]]
 name = "lookup"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "crossbeam-channel",
  "serde",
@@ -3399,7 +3399,7 @@ dependencies = [
 
 [[package]]
 name = "quicklog"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ab_glyph",
  "anyhow",
@@ -3451,7 +3451,7 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 
 [[package]]
 name = "radio"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "crossbeam-channel",
  "log",
@@ -4123,7 +4123,7 @@ dependencies = [
 
 [[package]]
 name = "sstv"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "png",
 ]
@@ -5447,7 +5447,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "wsjtx"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "crossbeam-channel",

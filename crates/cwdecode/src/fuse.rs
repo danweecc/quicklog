@@ -90,12 +90,15 @@ pub fn vote(classic: &[(char, Shown)], net: &[NetChar], sure: f32) -> Vec<(char,
                 }
             }
             (Some(i), None) => {
-                // A letter only the classic decoder read: kept unless the network was sure
-                // around here.
-                if last_q < sure {
-                    let (c, s) = classic[i];
-                    out.push((c, Shown { guess: s.guess || !is_space(c), ..s }));
+                // A letter only the classic decoder read. Dropping it where the network was
+                // sure around here scored a little better, but takes away letters the user
+                // already saw read right (CLOUDY becoming CLUDY, CLOUDY HW running into
+                // CLDYHW): it stays, shown as a guess when the network heard nothing there.
+                let (c, s) = classic[i];
+                if crate::knob("FUSE_DROP", 0.0) > 0.0 && last_q >= sure {
+                    continue;
                 }
+                out.push((c, Shown { guess: s.guess || (!is_space(c) && last_q >= sure), ..s }));
             }
             (None, None) => {}
         }
@@ -131,6 +134,18 @@ mod tests {
 
     fn text(v: &[(char, Shown)]) -> String {
         v.iter().map(|c| c.0).collect()
+    }
+
+    #[test]
+    fn letters_the_net_missed_stay() {
+        // The net is sure of "cldyhw" (it lost two letters and the word gap): what the
+        // classic decoder read stays, the letters only it read marked as guesses.
+        let c = classic("wx cloudy hw");
+        let n = net("wx cldyhw", &[0.9; 9]);
+        let v = vote(&c, &n, NET_SURE);
+        assert_eq!(text(&v), "wx cloudy hw");
+        let g: String = v.iter().map(|x| if x.1.guess { '^' } else { '.' }).collect();
+        assert_eq!(g, ".....^^.....");
     }
 
     #[test]
